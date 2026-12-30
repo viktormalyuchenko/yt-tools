@@ -1,57 +1,26 @@
-import { HelpCircle, BookOpen, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
+import type { Copy } from "../../i18n/translations";
 
-export default function SEOContent({ t }: { t: any }) {
-  return (
-    <div className="mt-24 max-w-4xl mx-auto border-t border-slate-200 pt-16 pb-20 px-4">
-      {/* FAQ Section */}
-      <h2 className="text-3xl font-black text-center mb-12 flex items-center justify-center gap-3">
-        <HelpCircle className="text-red-600" size={32} />
-        {t.faqTitle}
-      </h2>
+export const privacyUrl = "https://www.youtube.com/account_privacy";
 
-      <div className="grid gap-8 mb-20">
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 className="font-bold text-lg mb-2 text-slate-800 tracking-tight">
-            {t.faq1Q}
-          </h3>
-          <p className="text-slate-600 leading-relaxed">{t.faq1A}</p>
-        </div>
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 className="font-bold text-lg mb-2 text-slate-800 tracking-tight">
-            {t.faq2Q}
-          </h3>
-          <p className="text-slate-600 leading-relaxed">{t.faq2A}</p>
-        </div>
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 className="font-bold text-lg mb-2 text-slate-800 tracking-tight">
-            {t.faq3Q}
-          </h3>
-          <p className="text-slate-600 leading-relaxed">{t.faq3A}</p>
-        </div>
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 className="font-bold text-lg mb-2 text-slate-800 tracking-tight">
-            {t.faq4Q}
-          </h3>
-          <p className="text-slate-600 leading-relaxed">{t.faq4A}</p>
-        </div>
+export default function SEOContent({ t }: { t: Copy }) {
+  return <>
+    <section className="steps" id="how">
+      <h2>{t.how}</h2>
+      <div>
+        {[t.one, t.two, t.three].map((title, i) => <article key={title}>
+          <span>0{i+1}</span>
+          <h3>{title}</h3>
+          <p>{[t.privacyHelp, t.twoHelp, t.threeHelp][i]}</p>
+          {i === 0 && <a href={privacyUrl} target="_blank" rel="noreferrer">{t.privacy}<ArrowUpRight size={17}/></a>}
+        </article>)}
       </div>
-
-      {/* SEO Article Section */}
-      <div className="prose prose-slate max-w-none bg-slate-100/50 p-8 md:p-12 rounded-3xl border border-slate-200">
-        <h2 className="text-2xl font-black mb-6 flex items-center gap-3 text-slate-900">
-          <BookOpen className="text-red-600" />
-          {t.seoTextTitle}
-        </h2>
-        <p className="text-slate-600 text-lg leading-relaxed mb-6">
-          {t.seoTextP1}
-        </p>
-        <p className="text-slate-600 text-lg leading-relaxed">{t.seoTextP2}</p>
-
-        <div className="mt-8 flex items-center gap-2 text-sm font-bold text-slate-400 uppercase tracking-widest">
-          <ShieldCheck size={16} />
-          100% Privacy Focused
-        </div>
-      </div>
-    </div>
-  );
+    </section>
+    <section className="faq">
+      <h2>{t.faq}</h2>
+      {[t.q1,t.q2,t.q3,t.q4].map((title,i) =>
+        <details key={title}><summary>{title}<Plus /></summary>
+          <p>{[t.a1,t.a2,t.a3,t.a4][i]}</p></details>)}
+    </section>
+  </>;
 }

@@ -1,4 +1,5 @@
-import { translations } from "../i18n/translations";
+import { translations, language } from "../i18n/translations";
+import "@fontsource-variable/golos-text";
 import "../globals.css";
 import Script from "next/script"; // Импортируем компонент для скриптов
 
@@ -13,7 +14,7 @@ export async function generateMetadata({
   params: Promise<{ lng: string }>;
 }) {
   const { lng } = await params;
-  const t = translations[lng] || translations.en;
+  const t = translations[language(lng)];
   const url = `https://yt.viktoor.ru/${lng}`;
 
   return {
@@ -57,10 +58,10 @@ export default async function RootLayout({ children, params }: Props) {
   const { lng } = await params;
 
   return (
-    <html lang={lng} suppressHydrationWarning>
+    <html lang={language(lng)}>
       <head>
         {/* Яндекс.Метрика — инициализация */}
-        <Script id="yandex-metrika" strategy="afterInteractive">
+        {process.env.NODE_ENV === "production" && <Script id="yandex-metrika" strategy="beforeInteractive">
           {`
             (function(m,e,t,r,i,k,a){
                 m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -77,12 +78,13 @@ export default async function RootLayout({ children, params }: Props) {
                 ecommerce:"dataLayer"
             });
           `}
-        </Script>
+        </Script>}
       </head>
-      <body className="antialiased" style={{ fontFamily: "sans-serif" }}>
+      <body className="antialiased">
         {/* Ноускрипт часть метрики */}
         <noscript>
           <div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://mc.yandex.ru/watch/106248663"
               style={{ position: "absolute", left: "-9999px" }}

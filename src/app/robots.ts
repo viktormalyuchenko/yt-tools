@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/api/", // Запрещаем индексировать внутренние запросы
     },
-    sitemap: "https://subs.viktoor.ru/sitemap.xml",
+    sitemap: "https://yt.viktoor.ru/sitemap.xml",
   };
 }
